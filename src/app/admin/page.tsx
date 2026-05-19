@@ -293,10 +293,10 @@ export default function AdminPage() {
       <div className="bg-white border-b border-gray-200 sticky top-16 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex gap-1">
           {([
-            { key: 'clients', label: 'Clients', icon: Users, count: clients.length },
-            { key: 'inbox', label: 'Inbox', icon: Inbox, count: unreadCount, countColor: unreadCount > 0 ? 'bg-red-500' : 'bg-gray-300' },
-            { key: 'quotations', label: 'Quotations', icon: TrendingUp, count: quotations.length },
-          ] as const).map(tab => (
+            { key: 'clients' as const, label: 'Clients', icon: Users, count: clients.length, countColor: 'bg-gray-400' },
+            { key: 'inbox' as const, label: 'Inbox', icon: Inbox, count: unreadCount, countColor: unreadCount > 0 ? 'bg-red-500' : 'bg-gray-400' },
+            { key: 'quotations' as const, label: 'Quotations', icon: TrendingUp, count: quotations.length, countColor: 'bg-gray-400' },
+          ]).map(tab => (
             <button key={tab.key} onClick={() => setActiveTab(tab.key)}
               className={`flex items-center gap-2 px-5 py-4 text-sm font-semibold border-b-2 transition-colors ${
                 activeTab === tab.key
@@ -304,7 +304,7 @@ export default function AdminPage() {
                   : 'border-transparent text-gray-500 hover:text-gray-800'}`}>
               <tab.icon className="w-4 h-4" />
               {tab.label}
-              <span className={`${tab.countColor || 'bg-gray-200'} text-white text-xs font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center`}>
+              <span className={`${tab.countColor} text-white text-xs font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center`}>
                 {tab.count}
               </span>
             </button>
