@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@prisma/client": "^5.13.0",
+    "@vercel/blob": "^2.4.0",
     "clsx": "^2.1.1",
     "framer-motion": "^11.1.9",
     "jspdf": "^2.5.1",

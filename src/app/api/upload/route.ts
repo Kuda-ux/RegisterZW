@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { put } from '@vercel/blob'
 import { prisma } from '@/lib/db'
 import { generateReferenceNumber } from '@/lib/utils'
 import { sendClientConfirmation } from '@/lib/email'
@@ -43,12 +44,15 @@ export async function POST(req: NextRequest) {
       if (file.size > MAX_FILE_SIZE) continue
       if (!ALLOWED_TYPES.includes(file.type)) continue
 
+      const blobPath = `registerzw/${referenceNo}/${field}-${file.name}`
+      const blob = await put(blobPath, file, { access: 'public' })
+
       await prisma.document.create({
         data: {
           clientId: client.id,
           fieldName: field,
           fileName: file.name,
-          filePath: `uploads/${referenceNo}/${file.name}`,
+          filePath: blob.url,
           fileType: file.type,
           fileSize: file.size,
         },

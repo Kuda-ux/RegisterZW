@@ -427,12 +427,24 @@ export default function AdminPage() {
                                 </p>
                                 <div className="flex flex-wrap gap-2">
                                   {client.documents.map(doc => (
-                                    <span key={doc.id}
-                                      className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs font-medium text-gray-600">
-                                      <FileText className="w-3 h-3 text-[#059669]" />
-                                      <span className="capitalize">{doc.fieldName}</span>
-                                      <span className="text-gray-400">({doc.fileName})</span>
-                                    </span>
+                                    <a
+                                      key={doc.id}
+                                      href={doc.filePath}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      download={doc.fileName}
+                                      title={`Download ${doc.fileName}`}
+                                      className="flex items-center gap-2 bg-white border border-[#059669]/40 hover:border-[#059669] hover:bg-emerald-50 rounded-lg px-3 py-2 text-xs font-medium text-gray-700 hover:text-[#059669] transition-all group"
+                                    >
+                                      <FileText className="w-3.5 h-3.5 text-[#059669] flex-shrink-0" />
+                                      <div className="min-w-0">
+                                        <span className="capitalize font-bold block">{doc.fieldName.replace(/([A-Z])/g, ' $1')}</span>
+                                        <span className="text-gray-400 block truncate max-w-[140px]">{doc.fileName}</span>
+                                      </div>
+                                      <svg className="w-3 h-3 text-gray-400 group-hover:text-[#059669] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                                      </svg>
+                                    </a>
                                   ))}
                                 </div>
                               </div>
