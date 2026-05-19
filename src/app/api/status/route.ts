@@ -9,8 +9,8 @@ export async function GET(req: NextRequest) {
     const client = await prisma.client.findFirst({
       where: {
         OR: [
-          { referenceNo: { contains: query } },
-          { email: { contains: query } },
+          { referenceNo: { contains: query, mode: 'insensitive' } },
+          { email: { contains: query, mode: 'insensitive' } },
           { phone: { contains: query } },
         ],
       },

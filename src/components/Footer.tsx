@@ -1,6 +1,6 @@
 'use client'
 
-import { Building2, Phone, Mail, MapPin, MessageCircle, ExternalLink } from 'lucide-react'
+import { Building2, Phone, Mail, MapPin, MessageCircle } from 'lucide-react'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -115,16 +115,6 @@ export default function Footer() {
               </li>
             </ul>
 
-            {/* Admin Link */}
-            <div className="mt-6 pt-6 border-t border-white/10">
-              <a
-                href="/admin"
-                className="inline-flex items-center gap-1.5 text-gray-500 hover:text-gray-300 text-xs transition-colors"
-              >
-                <ExternalLink className="w-3 h-3" />
-                Admin Dashboard
-              </a>
-            </div>
           </div>
         </div>
 
