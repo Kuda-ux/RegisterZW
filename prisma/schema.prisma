@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Client {
+  id          String      @id @default(uuid())
+  fullName    String
+  phone       String
+  email       String
+  companyName String      @default("")
+  service     String
+  notes       String?
+  referenceNo String      @unique
+  status      String      @default("Documents Received")
+  statusNote  String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  documents   Document[]
+  quotations  Quotation[]
+}
+
+model Document {
+  id        String   @id @default(uuid())
+  clientId  String
+  client    Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  fieldName String
+  fileName  String
+  filePath  String
+  fileType  String   @default("")
+  fileSize  Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model Quotation {
+  id         String   @id @default(uuid())
+  clientId   String?
+  client     Client?  @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  clientName String?
+  email      String?
+  phone      String?
+  services   String
+  subtotal   Float    @default(0)
+  addons     Float    @default(0)
+  total      Float
+  status     String   @default("Sent")
+  notes      String?
+  createdAt  DateTime @default(now())
+}
+
+model ServicePrice {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  price       Float
+  description String?
+  updatedAt   DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
